@@ -1,0 +1,6 @@
+{
+  "name": "Vora",
+  "description": "Sesli ve görüntülü canlı odalar, anlar akışı, mesajlaşma, sanal hediyeler, VIP rozetleri, mini oyunlar ve kapsamlı moderasyon araçlarına sahip sosyal topluluk platformu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

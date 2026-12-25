@@ -1,0 +1,222 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public non-PII profile for Vora users including virtual wallet, VIP level, aristocracy tier, and RBAC status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "numericVoraId": { "type": "string", "description": "Short display ID shown inside rooms and profiles." },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarKey": { "type": "string" },
+        "customAvatarUri": { "type": "string" },
+        "frameStyle": { "type": "string" },
+        "vipLevel": { "type": "integer" },
+        "aristocracyTier": { "type": "string", "enum": ["NONE", "KNIGHT", "DUKE", "KING", "EMPEROR"] },
+        "coins": { "type": "integer" },
+        "diamonds": { "type": "integer" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "role": { "type": "string", "enum": ["USER", "MODERATOR", "DEVELOPER", "ADMIN"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "BANNED", "MUTED"] },
+        "language": { "type": "string", "enum": ["tr", "en", "de", "ar"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "numericVoraId", "displayName", "vipLevel", "aristocracyTier", "coins", "diamonds", "role", "status", "language", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private PII and notification/audio/theme/KVKK preferences strictly restricted to account owner and admins.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "notifyMessages": { "type": "boolean" },
+        "notifyLikes": { "type": "boolean" },
+        "notifyRooms": { "type": "boolean" },
+        "audioQuality": { "type": "string", "enum": ["STANDARD", "HIGH", "STUDIO"] },
+        "darkTheme": { "type": "boolean" },
+        "kvkkAccepted": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "notifyMessages", "notifyLikes", "notifyRooms", "audioQuality", "darkTheme", "kvkkAccepted", "updatedAt"]
+    },
+    "VoiceRoom": {
+      "title": "VoiceRoom",
+      "description": "Live voice, video, duet, karaoke, or mini-game social room.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "title": { "type": "string" },
+        "topic": { "type": "string" },
+        "mode": { "type": "string", "enum": ["VOICE", "VIDEO", "DUET", "KARAOKE", "GAMES"] },
+        "coverKey": { "type": "string" },
+        "locked": { "type": "boolean" },
+        "roomPasscode": { "type": "string" },
+        "privacyHidden": { "type": "boolean" },
+        "inviteCode": { "type": "string" },
+        "onlineCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["LIVE", "BANNED", "CLOSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "title", "mode", "coverKey", "locked", "privacyHidden", "inviteCode", "onlineCount", "status", "createdAt", "updatedAt"]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "Live chat, entry effect, or gift announcement inside a room.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderVip": { "type": "integer" },
+        "text": { "type": "string" },
+        "kind": { "type": "string", "enum": ["CHAT", "GIFT", "ENTRY", "SYSTEM"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "senderVip", "text", "kind", "createdAt"]
+    },
+    "MomentPost": {
+      "title": "MomentPost",
+      "description": "Social moments feed post with optional gallery photo.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatarKey": { "type": "string" },
+        "authorVip": { "type": "integer" },
+        "caption": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "customImageUri": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ACTIVE", "REMOVED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "caption", "likesCount", "commentsCount", "status", "createdAt", "updatedAt"]
+    },
+    "MomentComment": {
+      "title": "MomentComment",
+      "description": "Comment on a moment post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "text", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Two-participant direct message conversation.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "peerDisplayName": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "peerDisplayName", "lastMessage", "createdAt", "updatedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Message inside a direct conversation with denormalized memberUids.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "memberUids", "text", "createdAt"]
+    },
+    "GiftLedgerEntry": {
+      "title": "GiftLedgerEntry",
+      "description": "Transparent virtual coin, bonus, mini-game, and gift ledger entry scoped to a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "counterpartyName": { "type": "string" },
+        "direction": { "type": "string", "enum": ["SENT", "RECEIVED", "BONUS", "PURCHASE", "GAME"] },
+        "giftName": { "type": "string" },
+        "coinAmount": { "type": "integer" },
+        "diamondAmount": { "type": "integer" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "counterpartyName", "direction", "giftName", "coinAmount", "diamondAmount", "createdAt"]
+    },
+    "Agency": {
+      "title": "Agency",
+      "description": "Creator agency and coin reseller application.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "region": { "type": "string" },
+        "description": { "type": "string" },
+        "memberCount": { "type": "integer" },
+        "resellerTier": { "type": "string", "enum": ["NONE", "PENDING", "APPROVED"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "PENDING", "CLOSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "region", "memberCount", "resellerTier", "status", "createdAt", "updatedAt"]
+    },
+    "ModLog": {
+      "title": "ModLog",
+      "description": "Audit log entry recorded by moderator, developer, or admin.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorRole": { "type": "string", "enum": ["MODERATOR", "DEVELOPER", "ADMIN"] },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorName", "actorRole", "action", "targetType", "targetId", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Support, moderation report, KVKK request, or simulated creator invoice ledger submission.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "category": { "type": "string", "enum": ["SUPPORT", "INVOICE_DEMO", "REPORT", "KVKK"] },
+        "subject": { "type": "string" },
+        "body": { "type": "string" },
+        "amountVirtual": { "type": "integer" },
+        "kdvAmount": { "type": "integer" },
+        "netAmount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_REVIEW", "RESOLVED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "category", "subject", "body", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Public non-PII user profiles." },
+    "/users/{userId}/private/account": { "schema": { "$ref": "#/entities/UserPrivate" }, "description": "Private PII and preferences." },
+    "/users/{userId}/gifts/{giftId}": { "schema": { "$ref": "#/entities/GiftLedgerEntry" }, "description": "Owner-scoped virtual gift & coin ledger." },
+    "/rooms/{roomId}": { "schema": { "$ref": "#/entities/VoiceRoom" }, "description": "Live voice/video rooms." },
+    "/rooms/{roomId}/messages/{messageId}": { "schema": { "$ref": "#/entities/RoomMessage" }, "description": "Room chat & gift feed." },
+    "/moments/{momentId}": { "schema": { "$ref": "#/entities/MomentPost" }, "description": "Social moments gallery feed." },
+    "/moments/{momentId}/comments/{commentId}": { "schema": { "$ref": "#/entities/MomentComment" }, "description": "Moment comments." },
+    "/conversations/{convId}": { "schema": { "$ref": "#/entities/Conversation" }, "description": "Direct messaging conversations." },
+    "/conversations/{convId}/messages/{messageId}": { "schema": { "$ref": "#/entities/DirectMessage" }, "description": "Direct messages." },
+    "/agencies/{agencyId}": { "schema": { "$ref": "#/entities/Agency" }, "description": "Creator agencies & reseller apps." },
+    "/modLogs/{logId}": { "schema": { "$ref": "#/entities/ModLog" }, "description": "Moderation & developer audit logs." },
+    "/supportTickets/{ticketId}": { "schema": { "$ref": "#/entities/SupportTicket" }, "description": "Support & invoice demo tickets." }
+  }
+}
